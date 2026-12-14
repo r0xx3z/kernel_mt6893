@@ -6,8 +6,8 @@ function compile()
     export LC_ALL=C && export USE_CCACHE=1
     ccache -M 100G
     export ARCH=arm64
-    export KBUILD_BUILD_HOST=buildbot
-    export KBUILD_BUILD_USER="exerczz1"
+    export KBUILD_BUILD_HOST=Sweet
+    export KBUILD_BUILD_USER="Llorens"
     export DEVICE="Agate"
 
     mkdir -p out
@@ -23,11 +23,11 @@ function compile()
 function zupload()
 {
     if ! [ -d "AnyKernel" ]; then
-        git clone --depth=1 https://github.com/rio004/AnyKernel3.git AnyKernel
+        git clone --depth=1 -b Agate https://github.com/r0xx3z/Ak3.git AnyKernel
     fi
     cp out/arch/arm64/boot/Image.gz AnyKernel/
     cd AnyKernel
-    zip -r9 4.19.325-RemiKernel-$DEVICE.zip * -x .git .github README.md "*.zip"
+    zip -r9 4.19.325-MK-$DEVICE.zip * -x .git .github README.md "*.zip"
     cd ..
 }
 
